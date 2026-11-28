@@ -35,4 +35,16 @@ export const places = [
         "description": "A sort of park with monuments and seats where people can rest and meet with friends,",
         "image": "images/discover-6.webp"
     },
+    {
+        "name": "Castle 'Barón de Mauá'",
+        "address": "Mauá Park",
+        "description": "Baron Irineu Evangelista de Sousa began acquiring his properties in Soriano starting in 1857. This 'Castle' is one of those properties",
+        "image": "images/discover-7.webp"
+    },
+    {
+        "name": "Memorial Place",
+        "address": "Rambla de Mercedes, East sector",
+        "description": "There, the 10 individuals who were forcibly disappeared during the last military dictatorship (all born in Soriano) are commemorated.",
+        "image": "images/discover-8.webp"
+    }
 ]

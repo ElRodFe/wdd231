@@ -273,20 +273,20 @@ export function displayPlaces(places) {
     places.forEach((place) => {
         const card = document.createElement("section");
         const name = document.createElement("h3");
-        const address = document.createElement("p");
+        const address = document.createElement("address");
         const description = document.createElement("p");
         const image = document.createElement("img");
 
         image.setAttribute("class", "place-image");
         image.setAttribute("src", `${place.image}`);
-        image.setAttribute("alt", `${place.name} logo`);
+        image.setAttribute("alt", `${place.name} image`);
         image.setAttribute("loading", "lazy");
         image.setAttribute("width", "300");
         image.setAttribute("height", "200");
 
         name.textContent = `${place.name}`;
         address.textContent = `${place.address}`;
-        description.textContent = `Description: ${place.description}`;
+        description.textContent = `${place.description}`;
 
         card.appendChild(image);
         card.appendChild(name);
@@ -296,4 +296,35 @@ export function displayPlaces(places) {
         cardsContainer.appendChild(card);
     })
 }
+
+//Last visit day for Discover Page
+export function lastVisitMessage() {
+    const messageContainer = document.querySelector("#visit-message");
+
+    const lastVisit = localStorage.getItem("lastVisit");
+    const currentVisit = Date.now();
+
+    if (lastVisit === null) {
+        messageContainer.textContent =
+            "Welcome! Let us know if you have any questions.";
+    } else {
+        const timeDifference = currentVisit - Number(lastVisit);
+        const oneDay = 24 * 60 * 60 * 1000;
+
+        if (timeDifference < oneDay) {
+            messageContainer.textContent =
+                "Back so soon! Awesome!";
+        } else {
+            const daysBetween = Math.floor(timeDifference / oneDay);
+
+            const dayWord = daysBetween === 1 ? "day" : "days";
+
+            messageContainer.textContent =
+                `You last visited ${daysBetween} ${dayWord} ago.`;
+        }
+    }
+
+    localStorage.setItem("lastVisit", currentVisit);
+}
+
 
