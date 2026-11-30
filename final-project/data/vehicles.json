@@ -1,0 +1,66 @@
+{
+    "brands": [
+        {
+            "Chevrolet": [
+                {
+                    "model": "Onix",
+                    "img": "https://raw.githubusercontent.com/ElRodFe/wdd231/refs/heads/main/final-project/images/chev-onix.webp"
+                },
+                {
+                    "model": "S10",
+                    "img": "https://raw.githubusercontent.com/ElRodFe/wdd231/refs/heads/main/final-project/images/chev-s10.webp"
+                }
+            ],
+            "Fiat": [
+                {
+                    "model": "Mobi",
+                    "img": "https://raw.githubusercontent.com/ElRodFe/wdd231/refs/heads/main/final-project/images/fiat-mobi.webp"
+                },
+                {
+                    "model": "Strada",
+                    "img": "https://raw.githubusercontent.com/ElRodFe/wdd231/refs/heads/main/final-project/images/fiat-strada.webp"
+                }
+            ],
+            "Nissan": [
+                {
+                    "model": "Frontier",
+                    "img": "https://raw.githubusercontent.com/ElRodFe/wdd231/refs/heads/main/final-project/images/nissan-front.webp"
+                },
+                {
+                    "model": "Versa",
+                    "img": "https://raw.githubusercontent.com/ElRodFe/wdd231/refs/heads/main/final-project/images/nissan-versa.webp"
+                }
+            ],
+            "Suzuki": [
+                {
+                    "model": "Alto",
+                    "img": "https://raw.githubusercontent.com/ElRodFe/wdd231/refs/heads/main/final-project/images/suzuki-alto.webp"
+                },
+                {
+                    "model": "Swift",
+                    "img": "https://raw.githubusercontent.com/ElRodFe/wdd231/refs/heads/main/final-project/images/suzuki-swift.webp"
+                }
+            ],
+            "Toyota": [
+                {
+                    "model": "Corolla",
+                    "img": "https://raw.githubusercontent.com/ElRodFe/wdd231/refs/heads/main/final-project/images/toyota-corolla.webp"
+                },
+                {
+                    "model": "Hilux",
+                    "img": "https://raw.githubusercontent.com/ElRodFe/wdd231/refs/heads/main/final-project/images/toyota-hilux.webp"
+                }
+            ],
+            "Volkswagen": [
+                {
+                    "model": "Gol",
+                    "img": "https://raw.githubusercontent.com/ElRodFe/wdd231/refs/heads/main/final-project/images/vw-gol.webp"
+                },
+                {
+                    "model": "Saveiro",
+                    "img": "https://raw.githubusercontent.com/ElRodFe/wdd231/refs/heads/main/final-project/images/vw-saveiro.webp"
+                }
+            ]
+        }
+    ]
+}
