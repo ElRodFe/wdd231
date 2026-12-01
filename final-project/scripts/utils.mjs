@@ -45,3 +45,9 @@ export function displayUserVehicles(userVehicles) {
         vehiclesContainer.appendChild(card);
     });
 }
+
+//Display year into Footer
+export function displayFooter() {
+    const currentYear = new Date().getFullYear();
+    document.getElementById("currentYear").textContent = currentYear;
+}
