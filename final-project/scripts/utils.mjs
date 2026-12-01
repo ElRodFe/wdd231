@@ -28,7 +28,7 @@ export function displayUserVehicles(userVehicles) {
     const vehiclesNumb = document.querySelector("#vehiclesNumb");
 
     // Display the total number of vehicles
-    vehiclesNumb.textContent = userVehicles.length;
+    vehiclesNumb.textContent = `${userVehicles.length} Vehicles`;
 
     // Generate a card for each vehicle
     userVehicles.forEach(vehicle => {
