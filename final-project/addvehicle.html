@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Elías Rodríguez">
+    <meta name="description" content="Here you can add the new vehicles you own by completing the form">
+    <title>AutoCare</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/addvehicle.css">
+    <link rel="icon" href="images/favicon.webp">
+
+    <script type="module" src="scripts/addvehicle.mjs"></script>
+</head>
+
+<body>
+    <header>
+        <a href="index.html" class="logo">
+            <img src="images/logo.webp" alt="AutoCare logo">
+            <span>AutoCare</span>
+        </a>
+
+        <button id="ham-button" aria-label="Open navigation menu" aria-expanded="false"
+            aria-controls="main-nav">☰</button>
+
+        <nav class="nav">
+            <a href="index.html">Home</a>
+            <a href="addvehicle.html" class="wayfinding">Add Vehicle</a>
+            <a href="vehicles.html">My Vehicles</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Add a New Vehicle</h1>
+        <p>Register your vehicle to start keeping track of its maintenance history.</p>
+
+        <form id="vehicleForm">
+            <div class="formGroup">
+                <label for="vehicleBrand">Vehicle Brand</label>
+                <select id="vehicleBrand" name="brand" required></select>
+            </div>
+
+            <div class="formGroup">
+                <label for="vehicleModel">Vehicle Model</label>
+                <select id="vehicleModel" name="model" required></select>
+            </div>
+
+            <button type="submit">Add Vehicle</button>
+        </form>
+    </main>
+
+    <footer>
+        <p> All Rights Reserved &copy;<span id="currentYear"></span> | AutoCare</p>
+        <p>WDD 231 Web Frontend Development| Final Project | Elias Rodriguez</p>
+    </footer>
+</body>
+
+</html>

@@ -51,3 +51,24 @@ export function displayFooter() {
     const currentYear = new Date().getFullYear();
     document.getElementById("currentYear").textContent = currentYear;
 }
+
+//Get Vehicles Data
+export async function loadVehicles(vehiclesURL) {
+    try {
+        const response = await fetch(vehiclesURL);
+
+        if (!response.ok) {
+            throw new Error("Could not load vehicle data");
+        }
+
+        const data = await response.json();
+
+        // Get the brands object from the JSON
+        vehicleData = data.brands[0];
+
+        populateBrands();
+
+    } catch (error) {
+        console.error("Error loading vehicles:", error);
+    }
+}
