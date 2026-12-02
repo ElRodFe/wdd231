@@ -64,11 +64,61 @@ export async function loadVehicles(vehiclesURL) {
         const data = await response.json();
 
         // Get the brands object from the JSON
-        vehicleData = data.brands[0];
+        const vehicleData = data.brands[0];
 
-        populateBrands();
+        populateBrands(vehicleData);
 
     } catch (error) {
         console.error("Error loading vehicles:", error);
     }
+}
+
+//Populate Brands options in select element
+function populateBrands(vehicleData) {
+    const brandSelect = document.querySelector("#vehicleBrand");
+
+    // Add the default option
+    brandSelect.innerHTML = '<option value="">Select a Brand</option>';
+
+    // Get all brand names
+    const brands = Object.keys(vehicleData);
+
+    brands.forEach(brand => {
+        const option = document.createElement("option");
+
+        option.value = brand;
+        option.textContent = brand;
+
+        brandSelect.appendChild(option);
+    });
+
+    brandSelect.addEventListener("change", () => {
+        populateModels(brandSelect.value, vehicleData);
+    });
+}
+
+//Populate Models options in select element when a Brand is chosen
+function populateModels(selectedBrand, vehicleData) {
+    const modelSelect = document.querySelector("#vehicleModel");
+
+    // Clear previous models
+    modelSelect.innerHTML = '<option value="">Select a Model</option>';
+
+    // Reset the model dropdown if no brand is selected
+    if (!selectedBrand) return;
+
+    // Get models belonging to the selected brand
+    const models = vehicleData[selectedBrand];
+
+    models.forEach(vehicle => {
+        const option = document.createElement("option");
+
+        option.value = vehicle.model;
+        option.textContent = vehicle.model;
+
+        // Keep the image URL available for later
+        option.dataset.img = vehicle.img;
+
+        modelSelect.appendChild(option);
+    });
 }
