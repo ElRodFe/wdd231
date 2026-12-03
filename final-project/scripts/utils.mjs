@@ -1,3 +1,5 @@
+import { saveVehicles } from "./storage.mjs";
+
 //Hamburguer Menu functionality
 export function hamburguerMenu() {
     const hamButton = document.querySelector("#ham-button");
@@ -121,4 +123,9 @@ function populateModels(selectedBrand, vehicleData) {
 
         modelSelect.appendChild(option);
     });
+}
+
+//Submit form and add new vehicle to LocalStorage JSON
+export function submitForm() {
+    const submitButton = document.querySelector("#addVehicleButton");
 }
