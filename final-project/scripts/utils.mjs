@@ -1,4 +1,7 @@
-import { saveVehicles } from "./storage.mjs";
+import { saveVehicles, getVehicles } from "./storage.mjs";
+
+//URLS
+const vehiclesURL = "https://raw.githubusercontent.com/ElRodFe/wdd231/refs/heads/main/final-project/data/vehicles.json"
 
 //Hamburguer Menu functionality
 export function hamburguerMenu() {
@@ -127,5 +130,34 @@ function populateModels(selectedBrand, vehicleData) {
 
 //Submit form and add new vehicle to LocalStorage JSON
 export function submitForm() {
-    const submitButton = document.querySelector("#addVehicleButton");
+    const vehicleForm = document.querySelector("#vehicleForm")
+
+    vehicleForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const brand = document.querySelector("#vehicleBrand").value;
+        const modelSelect = document.querySelector("#vehicleModel");
+        const model = modelSelect.value;
+
+        // Retrieve the image URL from the selected model option
+        const img = modelSelect.selectedOptions[0].dataset.img;
+
+        console.log(brand, model, img);
+
+        const newVehicle = {
+            id: Date.now(),
+            brand: brand,
+            model: model,
+            img: img,
+            services: []
+        };
+
+        const vehicles = getVehicles(vehiclesURL);
+
+        vehicles.push(newVehicle);
+
+        saveVehicles(vehicles);
+
+        window.location.href = "index.html";
+    });
 }
