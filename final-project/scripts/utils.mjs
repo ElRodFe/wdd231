@@ -43,9 +43,9 @@ export function displayUserVehicles(userVehicles) {
         card.innerHTML = `
             <img src="${vehicle.img}" alt="${vehicle.brand} ${vehicle.model}" loading="lazy">
             <h3>${vehicle.brand} ${vehicle.model}</h3>
-            <button class="viewHistoryButton" type="button">
+            <a class="viewHistoryButton" href="services.html">
                 View Services
-            </button>`;
+            </a>`;
 
         vehiclesContainer.appendChild(card);
     });

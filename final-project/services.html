@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Elías Rodríguez">
+    <meta name="description" content="Here you can check the services made to your selected vehicle!">
+    <title>AutoCare</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/services.css">
+    <link rel="icon" href="images/favicon.webp">
+
+    <script type="module" src="scripts/services.mjs"></script>
+</head>
+
+<body>
+    <header>
+        <a href="index.html" class="logo">
+            <img src="images/logo.webp" alt="AutoCare logo">
+            <span>AutoCare</span>
+        </a>
+
+        <button id="ham-button" aria-label="Open navigation menu" aria-expanded="false"
+            aria-controls="main-nav">☰</button>
+
+        <nav class="nav">
+            <a href="index.html">Home</a>
+            <a href="addvehicle.html">Add Vehicle</a>
+        </nav>
+    </header>
+
+    <main>
+        <img id="vehicleImg">
+        <h1 id="vehicleName"></h1>
+
+        <div id="servicesList">
+            <h2>Services Made:</h2>
+        </div>
+    </main>
+
+    <footer>
+        <p> All Rights Reserved &copy;<span id="currentYear"></span> | AutoCare</p>
+        <p>WDD 231 Web Frontend Development| Final Project | Elias Rodriguez</p>
+    </footer>
+</body>
+
+</html>
