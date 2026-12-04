@@ -22,6 +22,11 @@ export const userVehicles = [
                 "date": "1-12-2026",
                 "cost": 10000,
                 "details": "Engine made new"
+            },
+            {
+                "date": "14-12-2026",
+                "cost": 2000,
+                "details": "A/C Annualy maintenance made"
             }
         ]
     }

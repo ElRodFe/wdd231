@@ -43,7 +43,7 @@ export function displayUserVehicles(userVehicles) {
         card.innerHTML = `
             <img src="${vehicle.img}" alt="${vehicle.brand} ${vehicle.model}" loading="lazy">
             <h3>${vehicle.brand} ${vehicle.model}</h3>
-            <a class="viewHistoryButton" href="services.html">
+            <a class="viewHistoryButton" href="services.html?id=${vehicle.id}">
                 View Services
             </a>`;
 
@@ -159,5 +159,48 @@ export function submitForm() {
         saveVehicles(vehicles);
 
         window.location.href = "index.html";
+    });
+}
+
+//Display selected vehicle services
+export function displayServices() {
+    // Retrieve vehicle ID from URL
+    const params = new URLSearchParams(window.location.search);
+    const vehicleId = Number(params.get("id"));
+
+    // Get vehicles from Local Storage
+    const vehicles = getVehicles();
+
+    // Find selected vehicle
+    const selectedVehicle = vehicles.find(vehicle => vehicle.id === vehicleId);
+
+    const vehicleImg = document.querySelector("#vehicleImg");
+    const vehicleName = document.querySelector("#vehicleName");
+
+    vehicleImg.src = selectedVehicle.img;
+    vehicleImg.alt = `${selectedVehicle.brand} ${selectedVehicle.model}`;
+    vehicleName.textContent = `${selectedVehicle.brand} ${selectedVehicle.model}`;
+
+    const servicesList = document.querySelector("#servicesList");
+
+    if (selectedVehicle.services.length === 0) {
+        const message = document.createElement("p");
+        message.textContent = "No services registered for this vehicle yet.";
+
+        servicesList.appendChild(message);
+        return;
+    }
+
+    selectedVehicle.services.forEach(service => {
+        const serviceCard = document.createElement("div");
+        serviceCard.classList.add("serviceCard");
+
+        serviceCard.innerHTML = `
+            <h3>${service.details}</h3>
+            <p>Date: ${service.date}</p>
+            <p>Cost: $${service.cost}</p>
+        `;
+
+        servicesList.appendChild(serviceCard);
     });
 }
