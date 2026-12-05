@@ -182,6 +182,7 @@ export function displayServices() {
     vehicleName.textContent = `${selectedVehicle.brand} ${selectedVehicle.model}`;
 
     const servicesList = document.querySelector("#servicesList");
+    servicesList.innerHTML = "<h2>Services Made:</h2>";
 
     if (selectedVehicle.services.length === 0) {
         const message = document.createElement("p");
@@ -202,5 +203,53 @@ export function displayServices() {
         `;
 
         servicesList.appendChild(serviceCard);
+    });
+}
+
+//Add a new service to the localStorage Data
+export function addService() {
+    const newServiceButton = document.querySelector("#newServiceButton");
+    const newServiceDialog = document.querySelector("#newService");
+    const closeDialogButton = document.querySelector("#closeDialog");
+
+    // Open dialog
+    newServiceButton.addEventListener("click", () => {
+        newServiceDialog.showModal();
+    });
+
+    // Close dialog
+    closeDialogButton.addEventListener("click", () => {
+        newServiceDialog.close();
+    });
+
+    const serviceForm = document.querySelector("#serviceForm");
+
+    serviceForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        // Retrieve vehicle ID from URL
+        const params = new URLSearchParams(window.location.search);
+        const vehicleId = Number(params.get("id"));
+        const vehicles = getVehicles();
+        const selectedVehicle = vehicles.find(vehicle => vehicle.id === vehicleId);
+
+        const date = document.querySelector("#serviceDate").value;
+        const cost = Number(document.querySelector("#serviceCost").value);
+        const details = document.querySelector("#serviceDetails").value;
+
+        const newService = {
+            date: date,
+            cost: cost,
+            details: details
+        };
+
+        selectedVehicle.services.push(newService);
+
+        saveVehicles(vehicles);
+
+        displayServices(selectedVehicle);
+
+        serviceForm.reset();
+        newServiceDialog.close();
     });
 }

@@ -94,6 +94,197 @@ header {
     cursor: pointer;
 }
 
+/*  Main */
+main {
+    width: 90%;
+    max-width: 1000px;
+    margin: 3rem auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    color: var(--secondary-color);
+}
+
+/* Vehicle information */
+
+#vehicleImg {
+    width: 100%;
+    max-width: 550px;
+    height: 280px;
+    object-fit: contain;
+    border-radius: 12px;
+    background-color: var(--primary-color);
+    padding: 1rem;
+}
+
+#vehicleName {
+    font-family: var(--heading-font);
+    font-size: 2rem;
+    text-align: center;
+    margin: 0;
+}
+
+/* Services section */
+
+#servicesList {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.2rem;
+    margin-top: 1rem;
+}
+
+#servicesList h2 {
+    grid-column: 1 / -1;
+    font-family: var(--heading-font);
+    font-size: 1.5rem;
+    border-bottom: 2px solid var(--accent-1);
+    padding-bottom: 0.7rem;
+    margin: 0;
+}
+
+.serviceCard {
+    background-color: var(--primary-color);
+    border: 1px solid var(--accent-1);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.serviceCard h3 {
+    font-family: var(--heading-font);
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.serviceCard p {
+    color: var(--accent-2);
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Add service button */
+
+#newServiceButton {
+    align-self: flex;
+    padding: 0.85rem 1.5rem;
+    background-color: var(--accent-1);
+    color: var(--secondary-color);
+    border: none;
+    border-radius: 8px;
+    font-family: var(--body-font);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#newServiceButton:hover {
+    background-color: var(--primary-color);
+}
+
+/* Dialog */
+
+#newService {
+    width: 90%;
+    max-width: 480px;
+    border: 1px solid var(--accent-1);
+    border-radius: 14px;
+    padding: 2rem;
+    background-color: var(--background-color);
+    color: var(--secondary-color);
+    margin: auto;
+}
+
+#newService::backdrop {
+    background-color: rgba(0, 0, 0, 0.75);
+}
+
+#newService h2 {
+    font-family: var(--heading-font);
+    font-size: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+}
+
+/* Form */
+
+#serviceForm {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.formGroup label {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.formGroup input,
+.formGroup textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.8rem;
+    border: 1px solid var(--accent-1);
+    border-radius: 7px;
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    font-family: var(--body-font);
+    font-size: 1rem;
+}
+
+.formGroup textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.formGroup input:focus,
+.formGroup textarea:focus {
+    outline: 2px solid var(--accent-2);
+    outline-offset: 2px;
+}
+
+/* Dialog buttons */
+
+#serviceForm button {
+    padding: 0.8rem 1rem;
+    border: none;
+    border-radius: 7px;
+    font-family: var(--body-font);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#serviceForm button[type="submit"] {
+    background-color: var(--accent-1);
+    color: var(--secondary-color);
+}
+
+#serviceForm button[type="submit"]:hover {
+    background-color: var(--primary-color);
+}
+
+#closeDialog {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    border: 1px solid var(--accent-1) !important;
+}
+
+#closeDialog:hover {
+    background-color: var(--accent-1);
+}
+
 /* Footer */
 
 footer {
@@ -139,11 +330,28 @@ footer p {
 
     main {
         width: 92%;
-        margin: 1.5rem auto;
+        margin: 2rem auto;
+        gap: 1.2rem;
     }
 
-    main>h1 {
-        font-size: 1.5rem;
+    #vehicleImg {
+        height: 200px;
+    }
+
+    #vehicleName {
+        font-size: 1.6rem;
+    }
+
+    #servicesList {
+        grid-template-columns: 1fr;
+    }
+
+    #newServiceButton {
+        align-self: stretch;
+    }
+
+    #newService {
+        padding: 1.5rem;
     }
 
     .vehiclesContainer {
